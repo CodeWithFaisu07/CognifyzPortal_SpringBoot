@@ -1,0 +1,10 @@
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\dto\ApiResponse.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\StudentPortalApplication.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\dto\StudentResponseDTO.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\exception\StudentNotFoundException.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\repository\StudentRepository.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\exception\GlobalExceptionHandler.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\controller\StudentApiController.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\controller\WebController.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\model\Student.java
+C:\Users\Faisa\Downloads\CognifyzPortal_SpringBoot\student-portal\backend\src\main\java\com\cognifyz\studentportal\service\StudentService.java

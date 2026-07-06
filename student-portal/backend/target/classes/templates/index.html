@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration | Cognifyz Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" th:href="@{/}">
+        <span class="brand-dot"></span>Cognifyz <span class="brand-light">Portal</span>
+      </a>
+      <div class="ms-auto">
+        <a th:href="@{/dashboard}" class="nav-link-btn">Dashboard →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-bg-shape"></div>
+    <div class="container">
+      <div class="row align-items-center min-vh-section">
+
+        <!-- Left: Hero text -->
+        <div class="col-lg-5 hero-text-col">
+          <span class="badge-pill">Java Spring Boot Backend</span>
+          <h1 class="hero-title">Student<br/><em>Registration</em><br/>Portal</h1>
+          <p class="hero-sub">Register your profile, track activities, and manage your academic journey — powered by Java Spring Boot REST API.</p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">4</span>
+              <span class="stat-label">Levels</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">8</span>
+              <span class="stat-label">Tasks</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Registration Form -->
+        <div class="col-lg-6 offset-lg-1">
+          <div class="form-card">
+            <div class="form-card-header">
+              <h2>Create Profile</h2>
+              <p>Fill in your details below</p>
+            </div>
+
+            <!--
+              Thymeleaf form binding:
+              th:object="${student}"  → binds to the Student model attribute
+              th:field="*{name}"     → binds each input to model field
+              th:errors="*{name}"    → shows validation error for that field
+            -->
+            <form th:action="@{/register}" th:object="${student}" method="post"
+                  id="registrationForm" novalidate>
+
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="name">Full Name <span class="req">*</span></label>
+                    <input type="text" th:field="*{name}" id="name"
+                           class="field-input"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                           placeholder="e.g. Arjun Sharma"/>
+                    <span class="field-error" th:if="${#fields.hasErrors('name')}"
+                          th:errors="*{name}"></span>
+                    <span class="field-error" id="nameErr"></span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <input type="email" th:field="*{email}" id="email"
+                           class="field-input"
+                           th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                           placeholder="you@example.com"/>
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}"
+                          th:errors="*{email}"></span>
+                    <span class="field-error" id="emailErr"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="phone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" th:field="*{phone}" id="phone"
+                           class="field-input"
+                           th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''"
+                           placeholder="10-digit mobile" maxlength="10"/>
+                    <span class="field-error" th:if="${#fields.hasErrors('phone')}"
+                          th:errors="*{phone}"></span>
+                    <span class="field-error" id="phoneErr"></span>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="year">Year of Study <span class="req">*</span></label>
+                    <select th:field="*{year}" id="year"
+                            class="field-input"
+                            th:classappend="${#fields.hasErrors('year')} ? 'is-invalid' : ''">
+                      <option value="">Select Year</option>
+                      <option value="1">Year 1</option>
+                      <option value="2">Year 2</option>
+                      <option value="3">Year 3</option>
+                      <option value="4">Year 4</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('year')}"
+                          th:errors="*{year}"></span>
+                    <span class="field-error" id="yearErr"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="branch">Branch / Department <span class="req">*</span></label>
+                <select th:field="*{branch}" id="branch"
+                        class="field-input"
+                        th:classappend="${#fields.hasErrors('branch')} ? 'is-invalid' : ''">
+                  <option value="">Select Branch</option>
+                  <option value="CSE">CSE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="ME">ME</option>
+                  <option value="CE">CE</option>
+                  <option value="EE">EE</option>
+                  <option value="IT">IT</option>
+                  <option value="AIDS">AIDS</option>
+                  <option value="AIML">AIML</option>
+                </select>
+                <span class="field-error" th:if="${#fields.hasErrors('branch')}"
+                      th:errors="*{branch}"></span>
+                <span class="field-error" id="branchErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="activity">Current Activity / Project</label>
+                <input type="text" th:field="*{activity}" id="activity"
+                       class="field-input"
+                       placeholder="e.g. Web Development, ML Project"/>
+              </div>
+
+              <div class="field-group">
+                <label for="password">Password <span class="req">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" th:field="*{password}" id="password"
+                         class="field-input"
+                         th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                         placeholder="Min 8 chars, upper, lower, number, symbol"
+                         style="padding-right: 2.5rem;"/>
+                  <button type="button" class="toggle-pw" onclick="togglePassword()">👁</button>
+                </div>
+                <div class="pw-strength-bar">
+                  <div class="pw-fill" id="pwFill"></div>
+                </div>
+                <span class="pw-hint" id="pwHint">Enter a password to check strength</span>
+                <span class="field-error" th:if="${#fields.hasErrors('password')}"
+                      th:errors="*{password}"></span>
+                <span class="field-error" id="passwordErr"></span>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span>Register Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/js/validation.js}"></script>
+</body>
+</html>
