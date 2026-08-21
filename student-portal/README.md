@@ -129,20 +129,6 @@ student-portal/
 
 ---
 
-# 🔄 Node.js → Spring Boot Migration
-
-| Node.js | Spring Boot |
-|----------|-------------|
-| server.js | StudentPortalApplication.java |
-| express() | @SpringBootApplication |
-| Express Router | Spring MVC Controllers |
-| controllers | Service Layer |
-| Plain JS Array | ConcurrentHashMap Repository |
-| express-validator | Jakarta Bean Validation |
-| EJS Templates | Thymeleaf Templates |
-| res.json() | ResponseEntity |
-| app.locals | Spring Beans |
-| nextId++ | AtomicLong |
 
 ---
 
@@ -390,10 +376,9 @@ Organisation: **Cognifyz IT Solutions Pvt. Ltd.**
 
 Domain: **Full Stack Development**
 
-GitHub: **https://github.com/yourusername**
+GitHub:**https://github.com/CodeWithFaisu07/CognifyzPortal_SpringBoot
 
-LinkedIn: **https://linkedin.com/in/yourprofile**
-
+LinkedIn: **linkedin.com/in/faisal-khan8084
 ---
 
 # 📄 License
